@@ -113,13 +113,13 @@ class Usuario
     }
 }
 ```
-Que com o container, podemos utilizar o container para resolver a dependência do banco de dados sem nunca ter que ter instanciado manualmente
+Assim podemos utilizar o container para resolver a dependência do banco de dados sem nunca ter que ter instanciado manualmente
 
 ```php
 $container = new Container();
 $usuario = $container->resolve(Usuario::class);
-var_dump($usuario);
 
+var_dump($usuario);
 # Usuário instanciado com dependência de Database.
 #
 # object(Usuario)#5 (1) {
@@ -131,6 +131,8 @@ var_dump($usuario);
 #         }
 # }
 ```
+
+> **Dica:** em um cenário fiel, este passo deve ser feito por um Router do sistema, que recebe a requisição e ao encontrar o controller correto faz a instanciação do mesmo.
 
 ### Conclusão
 

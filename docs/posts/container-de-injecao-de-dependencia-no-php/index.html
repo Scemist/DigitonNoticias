@@ -266,11 +266,11 @@
 <span class="line"><span style="color:#C5E478">        echo</span><span style="color:#D9F5DD"> '</span><span style="color:#ECC48D">Usuário instanciado com dependência de Database.</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">;</span></span>
 <span class="line"><span style="color:#D6DEEB">    }</span></span>
 <span class="line"><span style="color:#D6DEEB">}</span></span>
-<span class="line"></span></code></pre></div><p class="mb-10">Que com o container, podemos utilizar o container para resolver a dependência do banco de dados sem nunca ter que ter instanciado manualmente</p>
+<span class="line"></span></code></pre></div><p class="mb-10">Assim podemos utilizar o container para resolver a dependência do banco de dados sem nunca ter que ter instanciado manualmente</p>
 <div class="overflow-x-auto select-all dark:border dark:border-slate-700 shadow shadow-gray-400 dark:shadow-inherit rounded-lg w-full min-w-full max-w-full mb-10"><pre class="shiki w-max leading-5 min-w-full text-sm py-4 px-6 md:py-8 md:px-10" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#BEC5D4">$container</span><span style="color:#C792EA"> =</span><span style="color:#7FDBCA"> new</span><span style="color:#FFCB8B"> Container</span><span style="color:#D6DEEB">();</span></span>
 <span class="line"><span style="color:#BEC5D4">$usuario</span><span style="color:#C792EA"> =</span><span style="color:#BEC5D4"> $container</span><span style="color:#7FDBCA">-></span><span style="color:#82AAFF;font-style:italic">resolve</span><span style="color:#D6DEEB">(</span><span style="color:#FFCB8B">Usuario</span><span style="color:#7FDBCA">::</span><span style="color:#C792EA">class</span><span style="color:#D6DEEB">);</span></span>
-<span class="line"><span style="color:#C5E478">var_dump</span><span style="color:#D6DEEB">($</span><span style="color:#BEC5D4">usuario</span><span style="color:#D6DEEB">);</span></span>
 <span class="line"></span>
+<span class="line"><span style="color:#C5E478">var_dump</span><span style="color:#D6DEEB">($</span><span style="color:#BEC5D4">usuario</span><span style="color:#D6DEEB">);</span></span>
 <span class="line"><span style="color:#637777">#</span><span style="color:#637777;font-style:italic"> Usuário instanciado com dependência de Database.</span></span>
 <span class="line"><span style="color:#637777">#</span></span>
 <span class="line"><span style="color:#637777">#</span><span style="color:#637777;font-style:italic"> object(Usuario)#5 (1) {</span></span>
@@ -281,7 +281,9 @@
 <span class="line"><span style="color:#637777">#</span><span style="color:#637777;font-style:italic">                 }</span></span>
 <span class="line"><span style="color:#637777">#</span><span style="color:#637777;font-style:italic">         }</span></span>
 <span class="line"><span style="color:#637777">#</span><span style="color:#637777;font-style:italic"> }</span></span>
-<span class="line"></span></code></pre></div><h3 class="text-xl mt-14 font-semibold mb-8 text-gray-700 dark:text-gray-400">Conclusão<hr class="border-t border-gray-300 dark:border-gray-700 mt-2"></h3><p class="mb-10">Este é um exemplo básico que serve para ilustrar o conceito e funcionamento de um container de injeção de dependências. Antes de ser utilizado em produção, ele precisará de muitas melhorias, como suporte a interfaces, ciclos de dependência e resolução de tipos nativos. É importante que os parâmetros dos construtores estejam estritamente tipados com classes ou interfaces para que o container consiga encontrar as dependências automaticamente. Vale lembrar que tipos nativos, como int ou string, não são resolvidos automaticamente e exigiriam mais algumas implantações.</p>
+<span class="line"></span></code></pre></div><blockquote class="border-l-2 border-slate-400 dark:border-slate-600 pl-4 text-sm text-gray-500 dark:text-gray-500"><p class="mb-10"><strong>Dica:</strong> em um cenário fiel, este passo deve ser feito por um Router do sistema, que recebe a requisição e ao encontrar o controller correto faz a instanciação do mesmo.</p>
+</blockquote>
+<h3 class="text-xl mt-14 font-semibold mb-8 text-gray-700 dark:text-gray-400">Conclusão<hr class="border-t border-gray-300 dark:border-gray-700 mt-2"></h3><p class="mb-10">Este é um exemplo básico que serve para ilustrar o conceito e funcionamento de um container de injeção de dependências. Antes de ser utilizado em produção, ele precisará de muitas melhorias, como suporte a interfaces, ciclos de dependência e resolução de tipos nativos. É importante que os parâmetros dos construtores estejam estritamente tipados com classes ou interfaces para que o container consiga encontrar as dependências automaticamente. Vale lembrar que tipos nativos, como int ou string, não são resolvidos automaticamente e exigiriam mais algumas implantações.</p>
 
 			
 
